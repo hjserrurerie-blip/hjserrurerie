@@ -30,6 +30,75 @@
     @media(max-width:850px){.nav-call{display:none}.sticky-call{display:flex;position:fixed;z-index:20;left:12px;right:12px;bottom:12px;min-height:56px;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--ink);font-weight:800;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}footer{padding-bottom:96px}}
     .hero:after,.monogram:before,.monogram:after,.spark{display:none!important}.monogram{border:0!important;border-radius:0!important;box-shadow:none!important;aspect-ratio:auto!important;width:auto!important;background:radial-gradient(ellipse at center,rgba(199,166,106,.13),transparent 65%)}.monogram-inner{gap:0!important;padding:40px 30px}.monogram-inner svg{filter:drop-shadow(0 12px 34px rgba(199,166,106,.22))}.hero-wordmark{margin-top:26px;font-family:Georgia,serif;font-size:1.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--paper)}.hero-wordmark small{display:block;margin-top:8px;font:600 .66rem Inter,system-ui,sans-serif;letter-spacing:.34em;color:var(--gold2)}.brand-mark{width:auto!important;height:auto!important;background:none!important;padding:0!important;border:0!important}.brand-mark img{display:block;width:52px;height:52px}.hero-badge{width:min(100%,380px);height:auto;filter:drop-shadow(0 20px 50px rgba(199,166,106,.2))}
     
+      /* ---- ajouts : film interactif ---- */
+    :root{color-scheme:dark}
+    [hidden]{display:none!important}
+    body{font-size:16px;background:var(--ink)}
+    .wrap{width:auto;max-width:calc(var(--max) + 48px);padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+    @media(max-width:520px){.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
+    @media(max-width:850px){.sticky-call{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+    .film{background:#1b1a15;padding:110px 0}
+    .film-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:34px;align-items:start}
+    .player{border:1px solid var(--line);background:#12120f;min-width:0}
+    .stage{position:relative;aspect-ratio:16/9;background:#12120f;overflow:hidden}
+    .stage>svg{display:block;width:100%;height:100%}
+    .stage:focus-visible{outline:2px solid var(--gold2);outline-offset:-3px}
+    .bigplay{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(rgba(17,17,15,.3),rgba(17,17,15,.6));border:0;color:var(--paper);cursor:pointer;font:600 .72rem Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .bigplay .disc{width:78px;height:78px;border-radius:50%;border:1px solid var(--gold);background:rgba(17,17,15,.75);display:grid;place-items:center;color:var(--gold2);transition:.2s}
+    .bigplay:hover .disc,.bigplay:focus-visible .disc{background:var(--gold);color:var(--ink)}
+    .endcard{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:16px;background:rgba(17,17,15,.92)}
+    .endcard h3{font:400 clamp(1.25rem,3vw,1.9rem) Georgia,serif;margin:0}
+    .alts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .chip{min-height:42px;padding:0 16px;border:1px solid var(--gold);background:rgba(199,166,106,.08);color:var(--gold2);font:700 .72rem Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+    .chip:hover,.chip:focus-visible{background:var(--gold);color:var(--ink)}
+    .endcard .num{margin:0;color:var(--muted);font-size:.85rem}
+    .endcard .num strong{color:var(--gold2);letter-spacing:.06em;user-select:all}
+    .caption{padding:18px 22px 4px;min-height:132px}
+    .cap-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:30px}
+    .cap-chap{color:var(--gold2);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:650}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(225,197,141,.45);border-radius:999px;padding:4px 12px;font-size:.76rem;color:var(--gold2)}
+    .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+    .pill.ok{color:#cfe3b8;border-color:rgba(169,197,138,.6)}.pill.ok:before{background:#a9c58a;box-shadow:0 0 0 4px rgba(169,197,138,.14)}
+    .caption p{margin:10px 0 0;color:#cfc9bd;font-size:.95rem;max-width:62ch}
+    .controls{display:flex;align-items:center;gap:14px;padding:8px 22px 18px}
+    .ctl{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--gold);background:rgba(199,166,106,.08);color:var(--gold2);cursor:pointer;transition:.2s}
+    .ctl:hover,.ctl:focus-visible{background:var(--gold);color:var(--ink)}
+    .ctl .i-pause{display:none}.ctl[data-state=playing] .i-play{display:none}.ctl[data-state=playing] .i-pause{display:block}
+    #seek{flex:1;min-width:0;accent-color:var(--gold);height:28px;cursor:pointer}
+    .time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.78rem;min-width:82px;text-align:right}
+    .chapters{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+    .chap{position:relative;padding:14px 14px 17px;background:none;border:0;border-left:1px solid var(--line);color:var(--muted);text-align:left;cursor:pointer;font:600 .76rem Inter,system-ui,sans-serif;letter-spacing:.04em;overflow:hidden;min-width:0}
+    .chap:first-child{border-left:0}
+    .chap b{display:block;color:var(--gold);font:italic 400 .95rem Georgia,serif;margin-bottom:2px}
+    .chap i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold)}
+    .chap.on{color:var(--paper);background:rgba(199,166,106,.07)}
+    .chap:hover{color:var(--paper)}
+    .picker{display:grid;gap:30px;min-width:0}
+    .grp{display:grid;gap:14px}
+    .opts{display:grid;gap:10px}.opts.two{grid-template-columns:1fr 1fr}
+    .opt{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);background:#191812;cursor:pointer;transition:.2s;min-width:0}
+    .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+    .opt strong{display:block;font-weight:600;font-size:.94rem}
+    .opt small{display:block;color:var(--muted);font-size:.78rem;line-height:1.4;margin-top:2px}
+    .opt .pr{color:var(--gold2);font-weight:750;white-space:nowrap;font-size:1.05rem;font-variant-numeric:tabular-nums}
+    .opt:hover{border-color:rgba(225,197,141,.55)}
+    .opt.on{border-color:var(--gold);background:rgba(199,166,106,.11)}
+    .opt:focus-within{outline:2px solid var(--gold2);outline-offset:2px}
+    .opts.two .opt{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+    .estimate{border:1px solid var(--line);border-left:2px solid var(--gold);background:#171611;padding:22px}
+    .est-rows{margin:16px 0 0;display:grid;gap:10px}
+    .est-rows div{display:flex;justify-content:space-between;gap:16px;font-size:.9rem}
+    .est-rows dt{color:var(--muted)}.est-rows dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .est-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+    .est-total span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+    .est-total strong{font-size:2.2rem;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
+    .est-note{margin:14px 0 0;color:var(--muted);font-size:.78rem}
+    .est-call{width:100%;margin-top:18px;min-height:50px}
+    .svc-link{margin-top:20px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--paper);font:inherit;font-size:.78rem;padding:8px 0;cursor:pointer;transition:.2s}
+    .svc-link:hover,.svc-link:focus-visible{color:var(--gold2)}
+    @media(max-width:980px){.film-grid{grid-template-columns:1fr}}
+    @media(max-width:850px){.film{padding:76px 0}}
+    @media(max-width:560px){.chapters{grid-template-columns:1fr 1fr}.chap:nth-child(3){border-left:0}.chap:nth-child(n+3){border-top:1px solid var(--line)}.caption{min-height:196px;padding:16px 16px 4px}.controls{padding:8px 16px 16px;gap:10px}.time{min-width:0;font-size:.72rem}.opts.two{grid-template-columns:1fr 1fr}.bigplay .disc{width:64px;height:64px}}
   </style>
 </head>
 <body>
@@ -40,7 +109,7 @@
         <span class="brand-name">HJ Serrurerie<small>Dépannage & ouverture de porte</small></span>
       </a>
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#savoir-faire">Nos services</a><a href="#tarifs">Tarifs</a><a href="#engagement">Notre approche</a><a href="#contact">Contact</a>
+        <a href="#film">Voir une intervention</a><a href="#savoir-faire">Nos services</a><a href="#tarifs">Tarifs</a><a href="#engagement">Notre approche</a><a href="#contact">Contact</a>
       </nav>
       <a class="button nav-call" href="tel:+33648350091" aria-label="Appeler HJ Serrurerie au 06 48 35 00 91">Appeler · 06 48 35 00 91</a>
     </div>
@@ -54,7 +123,7 @@
           <h1>HJ <em>Serrurerie</em></h1>
           <p class="hero-copy">Dépannage et ouverture de portes à Saint-Jean-en-Royans et alentours. Une intervention rapide, un travail soigné et des tarifs annoncés clairement.</p>
           <div class="availability">Ouvert 24h/24 · 7j/7</div>
-          <div class="hero-actions"><a class="button" href="tel:+33648350091" aria-label="Appeler HJ Serrurerie au 06 48 35 00 91">Appeler maintenant</a><a class="text-link" href="#tarifs">Consulter les tarifs&nbsp; ↗</a></div>
+          <div class="hero-actions"><a class="button" href="tel:+33648350091" aria-label="Appeler HJ Serrurerie au 06 48 35 00 91">Appeler maintenant</a><a class="text-link" href="#film">Voir une intervention&nbsp; ▸</a><a class="text-link" href="#tarifs">Consulter les tarifs&nbsp; ↗</a></div>
         </div>
         <div class="hero-art" aria-label="Emblème HJ Serrurerie">
           <div class="monogram">
@@ -75,13 +144,171 @@
       </div>
     </section>
 
+    <section class="film" id="film">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Une intervention en images</div><h2 class="section-title">Choisissez votre cas,<br>regardez comment on intervient.</h2></div><p>Un court film animé pour chaque situation. Changez de cas ou d'horaire : le tarif annoncé suit.</p></div>
+        <div class="film-grid">
+          <div class="player" id="player">
+            <div class="stage" id="stage" tabindex="0" role="group" aria-label="Film animé de l'intervention. Espace : lecture ou pause. Flèches gauche et droite : reculer ou avancer.">
+              <svg viewBox="0 0 800 450" aria-hidden="true" focusable="false" font-family="Inter,system-ui,sans-serif">
+                <defs>
+                  <linearGradient id="wallg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1b15"/><stop offset="1" stop-color="#12120f"/></linearGradient>
+                  <linearGradient id="doorg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3528"/><stop offset="1" stop-color="#2a2619"/></linearGradient>
+                  <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f3219"/><stop offset="1" stop-color="#e1c58d" stop-opacity=".6"/></linearGradient>
+                  <clipPath id="panelclip"><rect x="390" y="50" width="370" height="350" rx="14"/></clipPath>
+                </defs>
+                <rect width="800" height="450" fill="url(#wallg)"/>
+                <g stroke="rgba(225,197,141,.05)"><line x1="160" y1="0" x2="160" y2="410"/><line x1="380" y1="0" x2="380" y2="410"/><line x1="600" y1="0" x2="600" y2="410"/></g>
+                <rect y="410" width="800" height="40" fill="#0d0d0b"/>
+                <line x1="0" y1="410" x2="800" y2="410" stroke="rgba(225,197,141,.2)"/>
+                <polygon id="floorlight" points="70,410 320,410 390,450 10,450" fill="#e1c58d" opacity="0"/>
+                <rect x="56" y="40" width="278" height="370" fill="#0d0d0b" stroke="rgba(225,197,141,.45)"/>
+                <rect id="interior" x="70" y="52" width="250" height="358" fill="url(#glow)" opacity="0"/>
+                <g id="leaf">
+                  <rect x="70" y="52" width="250" height="358" fill="url(#doorg)" stroke="#c7a66a" stroke-opacity=".6"/>
+                  <rect x="92" y="76" width="206" height="130" fill="none" stroke="rgba(225,197,141,.18)"/>
+                  <rect x="92" y="226" width="206" height="160" fill="none" stroke="rgba(225,197,141,.18)"/>
+                  <g id="d-blindee">
+                    <rect x="70" y="52" width="250" height="358" fill="rgba(0,0,0,.28)"/>
+                    <g fill="#5a5441"><rect x="70" y="128" width="250" height="6"/><rect x="70" y="198" width="250" height="6"/><rect x="70" y="268" width="250" height="6"/><rect x="70" y="338" width="250" height="6"/></g>
+                    <g fill="#e1c58d"><circle cx="310" cy="112" r="3"/><circle cx="310" cy="168" r="3"/><circle cx="310" cy="224" r="3"/><circle cx="310" cy="280" r="3"/><circle cx="310" cy="336" r="3"/></g>
+                  </g>
+                  <g id="d-effraction" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M300 262 l-16 -20 l11 -9 l-18 -22 l8 -12" stroke="#8a6a3a" stroke-width="2.5"/>
+                    <path d="M283 296 l-22 8 l9 12 l-20 10" stroke="#8a6a3a" stroke-width="2.5"/>
+                    <path d="M250 255 l30 4 M246 266 l26 -3" stroke="#6e5a35" stroke-width="2"/>
+                    <polygon points="286,270 300,266 296,278" fill="#0d0d0b" stroke="none"/>
+                  </g>
+                  <g fill="#c7a66a"><rect x="70" y="90" width="8" height="26"/><rect x="70" y="220" width="8" height="26"/><rect x="70" y="350" width="8" height="26"/></g>
+                  <circle cx="296" cy="232" r="13" fill="#24211a" stroke="#c7a66a"/>
+                  <rect x="262" y="226" width="40" height="12" rx="6" fill="#e1c58d"/>
+                  <rect x="283" y="268" width="26" height="46" rx="6" fill="#24211a" stroke="#c7a66a"/>
+                  <circle cx="296" cy="285" r="8" fill="#0d0d0b" stroke="#e1c58d"/>
+                  <rect x="294" y="285" width="4" height="12" fill="#0d0d0b"/>
+                </g>
+                <path id="conn" d="M328 285 C 362 285, 360 225, 390 225" fill="none" stroke="#e1c58d" stroke-dasharray="5 5" opacity="0"/>
+                <circle id="ring" cx="296" cy="285" r="32" fill="none" stroke="#e1c58d" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>
+                <rect x="390" y="50" width="370" height="350" rx="14" fill="#15140f" stroke="rgba(225,197,141,.35)"/>
+                <g clip-path="url(#panelclip)">
+                  <g id="g-phone">
+                    <rect x="410" y="95" width="108" height="210" rx="20" fill="#0f0f0c" stroke="#c7a66a"/>
+                    <rect x="418" y="113" width="92" height="174" rx="10" fill="#1b1a15"/>
+                    <text x="464" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#e1c58d">HJ</text>
+                    <text x="464" y="180" text-anchor="middle" font-size="9" letter-spacing="2" fill="#f4f1e9">SERRURERIE</text>
+                    <text x="464" y="208" text-anchor="middle" font-size="11" fill="#b8b3a7">06 48 35 00 91</text>
+                    <g id="waves" fill="none" stroke="#a9c58a" stroke-width="2"><circle cx="464" cy="250" r="22"/><circle cx="464" cy="250" r="32"/><circle cx="464" cy="250" r="42"/></g>
+                    <circle cx="464" cy="250" r="16" fill="#7fa35e"/>
+                    <path d="M457 245c1 7 6 12 13 13l3-5-5-3-2 2c-2-1-4-3-5-5l2-2-3-5z" fill="#0f0f0c"/>
+                    <g id="chip0"><rect x="548" y="96" width="196" height="44" rx="8" fill="#1d1b15" stroke="rgba(225,197,141,.28)"/><text id="cl0" x="562" y="123" font-size="13" fill="#b8b3a7">Déplacement</text><text id="cv0" x="730" y="125" text-anchor="end" font-size="21" font-weight="700" fill="#e1c58d">42 €</text></g>
+                    <g id="chip1"><rect x="548" y="152" width="196" height="44" rx="8" fill="#1d1b15" stroke="rgba(225,197,141,.28)"/><text id="cl1" x="562" y="179" font-size="13" fill="#b8b3a7">Forfait</text><text id="cv1" x="730" y="181" text-anchor="end" font-size="21" font-weight="700" fill="#e1c58d">80 €</text></g>
+                    <g id="chip2"><rect x="548" y="208" width="196" height="44" rx="8" fill="#1d1b15" stroke="rgba(225,197,141,.28)"/><text id="cl2" x="562" y="235" font-size="13" fill="#b8b3a7">Majoration</text><text id="cv2" x="730" y="237" text-anchor="end" font-size="21" font-weight="700" fill="#e1c58d">Aucune</text></g>
+                    <g id="chip3"><rect x="548" y="268" width="196" height="50" rx="8" fill="rgba(199,166,106,.16)" stroke="#c7a66a"/><text x="562" y="298" font-size="14" fill="#f4f1e9">Total annoncé</text><text id="cv3" x="730" y="302" text-anchor="end" font-size="26" font-weight="800" fill="#e1c58d">122 €</text></g>
+                    <text x="548" y="344" font-size="12" fill="#b8b3a7">TTC · hors matériel · annoncé avant de partir</text>
+                  </g>
+                  <g id="g-claquee">
+                    <rect x="552" y="110" width="195" height="230" fill="#2a2619" stroke="#c7a66a" stroke-opacity=".3"/>
+                    <rect x="552" y="198" width="76" height="54" fill="#0d0d0b"/>
+                    <rect x="400" y="130" width="140" height="190" fill="#3a3528" stroke="#c7a66a" stroke-opacity=".5"/>
+                    <g id="latch"><rect x="515" y="212" width="25" height="24" fill="#8d7a4c"/><polygon points="540,205 598,205 598,224 584,244 540,244" fill="#c7a66a"/></g>
+                    <g id="shim"><polygon points="543,-20 550,-20 550,128 543,142" fill="#f4f1e9"/></g>
+                  </g>
+                  <g id="g-simple">
+                    <rect x="410" y="130" width="330" height="90" fill="#2a2619" stroke="#c7a66a" stroke-opacity=".3"/>
+                    <rect x="410" y="220" width="330" height="95" fill="#201e16" stroke="#c7a66a" stroke-opacity=".3"/>
+                    <g id="pins"></g>
+                    <line x1="400" y1="220" x2="750" y2="220" stroke="#e1c58d" stroke-dasharray="6 5"/>
+                    <path id="pick" d="M372 352 L460 310" stroke="#f4f1e9" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <g transform="translate(705 92)"><circle r="26" fill="#1b1a15" stroke="#c7a66a"/><g id="turnKey"><rect x="-3.5" y="-19" width="7" height="24" fill="#e1c58d"/></g><circle r="4" fill="#c7a66a"/></g>
+                  </g>
+                  <g id="g-blindee">
+                    <rect x="570" y="75" width="175" height="300" fill="#2a2619" stroke="#c7a66a" stroke-opacity=".3"/>
+                    <g id="sockets" fill="#0d0d0b"></g>
+                    <g id="bolts" fill="#c7a66a"></g>
+                    <rect x="400" y="75" width="110" height="300" fill="#3a3528" stroke="#c7a66a" stroke-opacity=".5"/>
+                    <g transform="translate(455 224)"><circle r="26" fill="#1b1a15" stroke="#c7a66a"/><g id="bkey"><rect x="-3" y="-17" width="6" height="21" rx="2" fill="#e1c58d"/><circle cy="-17" r="5" fill="#e1c58d"/></g></g>
+                  </g>
+                  <g id="g-effraction">
+                    <g id="oldcyl">
+                      <circle r="86" fill="#2a2619" stroke="#8a6a3a" stroke-width="2"/>
+                      <circle r="56" fill="#1b1a15" stroke="#6e5a35"/>
+                      <path d="M-8 -30 h16 v34 l-8 14 l-8 -14z" fill="#0d0d0b"/>
+                      <g fill="none" stroke="#c7a66a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 -52 l12 20 l-10 12 l16 24"/><path d="M-62 -18 l22 8 l-6 14"/><path d="M-20 56 l-6 18 l12 8"/></g>
+                      <polygon points="58,-64 86,-30 70,-24" fill="#0d0d0b"/>
+                    </g>
+                    <g id="newcyl">
+                      <circle r="86" fill="#4a4030" stroke="#e1c58d" stroke-width="2"/>
+                      <circle r="56" fill="#24211a" stroke="#c7a66a"/>
+                      <g id="newKey"><path d="M-8 -30 h16 v34 l-8 14 l-8 -14z" fill="#0d0d0b"/></g>
+                      <path d="M-70 -44 A82 82 0 0 1 -22 -80" stroke="#f4f1e9" stroke-opacity=".5" fill="none" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <g id="loupe"><circle r="36" fill="rgba(225,197,141,.08)" stroke="#e1c58d" stroke-width="2"/><line x1="26" y1="26" x2="52" y2="52" stroke="#e1c58d" stroke-width="5" stroke-linecap="round"/></g>
+                  <g id="g-bill">
+                    <rect x="420" y="78" width="310" height="300" rx="10" fill="#f4f1e9"/>
+                    <text x="440" y="114" font-family="Georgia,serif" font-size="21" fill="#11110f">Intervention terminée</text>
+                    <circle cx="704" cy="106" r="13" fill="#7fa35e"/><path d="M698 106l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="440" y1="130" x2="710" y2="130" stroke="#11110f" stroke-opacity=".18"/>
+                    <text id="bl0" x="440" y="164" font-size="15" fill="#55534d">Déplacement</text><text id="bv0" x="710" y="164" text-anchor="end" font-size="16" font-weight="600" fill="#11110f">42 €</text>
+                    <text id="bl1" x="440" y="196" font-size="15" fill="#55534d">Forfait</text><text id="bv1" x="710" y="196" text-anchor="end" font-size="16" font-weight="600" fill="#11110f">80 €</text>
+                    <text id="bl2" x="440" y="228" font-size="15" fill="#55534d">Majoration</text><text id="bv2" x="710" y="228" text-anchor="end" font-size="16" font-weight="600" fill="#11110f">aucune</text>
+                    <line x1="440" y1="250" x2="710" y2="250" stroke="#11110f" stroke-opacity=".18"/>
+                    <text x="440" y="292" font-size="18" font-weight="700" fill="#11110f">Total TTC</text><text id="bv3" x="710" y="294" text-anchor="end" font-size="32" font-weight="800" fill="#8e6e3d">122 €</text>
+                    <text x="440" y="328" font-size="13" fill="#55534d">Règlement sur place : CB ou espèces.</text>
+                    <text x="440" y="350" font-size="12" fill="#55534d">Pièces éventuelles : en supplément, après accord.</text>
+                  </g>
+                </g>
+              </svg>
+              <button class="bigplay" id="bigplay" type="button" aria-label="Lancer le film"><span class="disc"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span>Voir l'intervention · 24 s</span></button>
+              <div class="endcard" id="endcard" hidden>
+                <h3>Une autre situation&nbsp;?</h3>
+                <div class="alts" id="alts"></div>
+                <button class="chip" id="replay" type="button">Revoir ce film ↺</button>
+                <p class="num">Ou appelez directement : <strong>06 48 35 00 91</strong></p>
+              </div>
+            </div>
+            <div class="caption">
+              <div class="cap-top"><span class="cap-chap" id="capChap"></span><span class="pill" id="status" hidden></span></div>
+              <p id="capText"></p>
+            </div>
+            <div class="controls">
+              <button class="ctl" id="playBtn" type="button" data-state="paused" aria-label="Lecture"><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+              <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position dans le film">
+              <span class="time" id="time">0:00 / 0:24</span>
+            </div>
+            <div class="chapters" id="chapters"></div>
+          </div>
+          <aside class="picker">
+            <div class="grp">
+              <div class="eyebrow" id="lSit">Votre situation</div>
+              <div class="opts" id="sitOpts" role="radiogroup" aria-labelledby="lSit"></div>
+            </div>
+            <div class="grp">
+              <div class="eyebrow" id="lSlot">Quand&nbsp;?</div>
+              <div class="opts two" id="slotOpts" role="radiogroup" aria-labelledby="lSlot"></div>
+            </div>
+            <div class="estimate" aria-live="polite">
+              <div class="eyebrow">Votre estimation · TTC</div>
+              <dl class="est-rows">
+                <div><dt>Déplacement</dt><dd id="eDep">42 €</dd></div>
+                <div><dt id="eFl">Forfait</dt><dd id="eF"></dd></div>
+                <div><dt id="eMl">Majoration</dt><dd id="eM"></dd></div>
+              </dl>
+              <div class="est-total"><span>Total</span><strong id="eT"></strong></div>
+              <p class="est-note">Hors fourniture de matériel (cylindre, serrure, pièces), annoncée avant toute pose. Les lignes ci-dessus incluent déjà la majoration, déplacement compris. Montant confirmé par téléphone avant le départ.</p>
+              <a class="button est-call" href="tel:+33648350091" aria-label="Appeler HJ Serrurerie au 06 48 35 00 91">Appeler · 06 48 35 00 91</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section class="services" id="savoir-faire">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Nos domaines d'intervention</div><h2 class="section-title">Le bon geste,<br>au bon moment.</h2></div><p>Des prestations de serrurerie dépannage pensées pour vous ouvrir rapidement et remettre votre accès en état de fonctionnement.</p></div>
         <div class="services-grid">
-          <article class="service"><span class="service-num">01 / Accès</span><h3>Ouverture de porte claquée ou simple</h3><p>Intervention sur porte claquée, verrouillée ou bloquée, en privilégiant les techniques non destructives dès que possible.</p></article>
-          <article class="service"><span class="service-num">02 / Blindage</span><h3>Ouverture de porte blindée</h3><p>Prise en charge des portes blindées et de leurs mécanismes de fermeture multipoints.</p></article>
-          <article class="service"><span class="service-num">03 / Dépannage</span><h3>Remplacement et remise en état</h3><p>Réparation après effraction et remplacement de cylindre ou de serrure défectueuse.</p></article>
+          <article class="service"><span class="service-num">01 / Accès</span><h3>Ouverture de porte claquée ou simple</h3><p>Intervention sur porte claquée, verrouillée ou bloquée, en privilégiant les techniques non destructives dès que possible.</p><button class="svc-link" type="button" data-sit="claquee">Voir l'intervention ↗</button></article>
+          <article class="service"><span class="service-num">02 / Blindage</span><h3>Ouverture de porte blindée</h3><p>Prise en charge des portes blindées et de leurs mécanismes de fermeture multipoints.</p><button class="svc-link" type="button" data-sit="blindee">Voir l'intervention ↗</button></article>
+          <article class="service"><span class="service-num">03 / Dépannage</span><h3>Remplacement et remise en état</h3><p>Réparation après effraction et remplacement de cylindre ou de serrure défectueuse.</p><button class="svc-link" type="button" data-sit="effraction">Voir l'intervention ↗</button></article>
         </div>
       </div>
     </section>
@@ -144,6 +371,233 @@
   </main>
   <a class="sticky-call" href="tel:+33648350091" aria-label="Appeler HJ Serrurerie au 06 48 35 00 91">Appeler · 06 48 35 00 91</a>
   <footer><div class="wrap footer-row"><span class="footer-brand">HJ Serrurerie</span><span>Saint-Jean-en-Royans et alentours · 24h/24 · 7j/7 · Paiement CB ou espèces</span><span>© <span id="year">2026</span> HJ Serrurerie</span></div></footer>
+  <script>(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg";
+var D=24000,CH=6000,TRAVEL=42;
+var clamp=function(x,a,b){a=a===undefined?0:a;b=b===undefined?1:b;return Math.min(b,Math.max(a,x))};
+var seg=function(p,a,b){return clamp((p-a)/(b-a))};
+var ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+var show=function(el,a){if(a<=.001){el.style.display="none"}else{el.style.display="";el.setAttribute("opacity",a.toFixed(3))}};
+var tr=function(el,x,y){el.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+")")};
+var eur=function(n){return n+" €"};
+
+var SIT={
+ claquee:{short:"Porte claquée",opt:"Porte claquée",sub:"Refermée, clés restées à l’intérieur",fl:"Forfait ouverture porte claquée",price:80,tag:"Loquet",
+  diag:"On identifie le blocage : la porte s’est refermée. Le loquet est engagé, mais la serrure n’est pas verrouillée à clé.",
+  work:"Une lame fine passe dans le jeu de la porte et repousse le loquet. Pas de perçage, pas de dégât.",
+  end:"Porte ouverte, vous récupérez l’accès. Le total est celui annoncé, réglable en CB ou en espèces.",
+  sDiag:"Loquet engagé, serrure non verrouillée",sWork:"Lame glissée dans le jeu de la porte…",sDone:"Loquet libéré",done:.72,last:"Porte ouverte"},
+ simple:{short:"Porte simple",opt:"Porte simple",sub:"Verrouillée, clé perdue ou cassée",fl:"Forfait ouverture porte simple",price:95,tag:"Cylindre",
+  diag:"Porte verrouillée à clé, clé perdue ou cassée : on examine le cylindre pour choisir la technique la moins destructive.",
+  work:"Les goupilles du cylindre sont alignées une à une sur la ligne de cisaillement. Le cylindre tourne, la porte s’ouvre sans être abîmée.",
+  end:"Porte ouverte, serrure intacte. Le total est celui annoncé, réglable en CB ou en espèces.",
+  sDiag:"Cylindre à 5 goupilles, verrouillé",sWork:"Goupilles alignées une par une…",sDone:"Cylindre libéré",done:.88,last:"Porte ouverte"},
+ blindee:{short:"Porte blindée",opt:"Porte blindée",sub:"Verrouillage multipoints bloqué",fl:"Forfait ouverture porte blindée",price:140,tag:"Multipoints",
+  diag:"Porte blindée : le verrouillage est multipoints. On repère chaque point d’ancrage avant d’intervenir.",
+  work:"Chaque point de verrouillage est dégagé l’un après l’autre, en respectant le mécanisme de la porte.",
+  end:"Porte ouverte, mécanisme préservé. Le total est celui annoncé, réglable en CB ou en espèces.",
+  sDiag:"5 points de verrouillage engagés",sWork:"Points de verrouillage dégagés…",sDone:"5 points dégagés",done:.8,last:"Porte ouverte"},
+ effraction:{short:"Réparation",opt:"Après effraction",sub:"Serrure forcée, remise en état",fl:"Réparation après effraction",price:150,tag:"Cylindre",
+  diag:"Après une tentative d’effraction : on constate les dégâts sur le cylindre et la serrure, puis on vous annonce ce qui doit être remplacé.",
+  work:"Le cylindre forcé est déposé, un cylindre neuf est posé puis testé. La pièce est facturée en supplément, après votre accord.",
+  end:"Serrure neuve en place et testée, la porte est de nouveau sécurisée. Le total est celui annoncé, réglable en CB ou en espèces.",
+  sDiag:"Cylindre forcé, à remplacer",sWork:"Cylindre neuf en cours de pose…",sDone:"Serrure neuve en service",done:.95,last:"Remise en état"}
+};
+var ORDER=["claquee","simple","blindee","effraction"];
+var SLOTS=[
+ {short:"Avant 19h",opt:"Avant 19h",sub:"En semaine · aucune majoration",pct:0},
+ {short:"Après 19h",opt:"Après 19h",sub:"Majoration + 50 %",pct:50},
+ {short:"Après 22h",opt:"Après 22h",sub:"Majoration + 100 %",pct:100},
+ {short:"Week-end, férié",opt:"Week-end ou férié",sub:"Majoration + 100 %",pct:100}
+];
+var NAMES=["Appel","Diagnostic","Intervention","Porte ouverte"];
+
+var sit="claquee",slot=0,t=3800,playing=false,started=false,scrub=false,last=0,raf=0,capKey="",pillKey="";
+var el={};
+["leaf","interior","floorlight","conn","ring","g-phone","g-claquee","g-simple","g-blindee","g-effraction","g-bill","loupe","waves","chip0","chip1","chip2","chip3","latch","shim","pins","pick","turnKey","sockets","bolts","bkey","oldcyl","newcyl","newKey","d-blindee","d-effraction","stage","bigplay","endcard","alts","replay","capChap","capText","status","playBtn","seek","time","chapters","sitOpts","slotOpts","eDep","eFl","eF","eMl","eM","eT","cl1","cv0","cv1","cl2","cv2","cv3","bl1","bv0","bv1","bl2","bv2","bv3"].forEach(function(id){el[id]=$(id)});
+
+function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+
+/* pins */
+var PX=[460,515,570,625,680],PD=[22,10,30,16,26];
+var pins=PX.map(function(x){return{spr:mk("path",{fill:"none",stroke:"#8d8470","stroke-width":2},el.pins),drv:mk("rect",{x:x-13,width:26,height:60,fill:"#e1c58d"},el.pins),key:mk("rect",{x:x-13,width:26,height:54,fill:"#9b8a64"},el.pins),dot:mk("circle",{cx:x,cy:220,r:5,fill:"#a9c58a"},el.pins)}});
+function spring(x,y0,y1){var d="M"+x+" "+y0,n=6,h=(y1-y0)/n;for(var k=1;k<=n;k++)d+=" L"+(x+(k%2?9:-9))+" "+(y0+h*k-h/2).toFixed(1);return d+" L"+x+" "+y1}
+function lifts(mp){return PX.map(function(x,i){return ease(seg(mp,.1+.14*i,.22+.14*i))})}
+/* bolts */
+var BY=[112,168,224,280,336];
+var bolts=BY.map(function(y){mk("rect",{x:570,y:y-12,width:50,height:24},el.sockets);return mk("rect",{x:480,y:y-8,width:96,height:16},el.bolts)});
+
+function quote(){var m=1+SLOTS[slot].pct/100,base=SIT[sit].price+TRAVEL,sur=base*SLOTS[slot].pct/100;return{base:base,sur:sur,total:base+sur,f:SIT[sit].price*m,dep:TRAVEL*m}}
+
+function refreshPrices(){
+ var q=quote(),S=SIT[sit],L=SLOTS[slot];
+ el.cv0.textContent=eur(q.dep);el.cl1.textContent=S.short;el.cv1.textContent=eur(q.f);
+ el.cl2.textContent=L.pct?L.short:"Majoration";el.cv2.textContent=L.pct?"+"+L.pct+" %":"Aucune";
+ el.cv3.textContent=eur(q.total);
+ el.bv0.textContent=eur(q.dep);el.bl1.textContent="Forfait · "+S.short.toLowerCase();el.bv1.textContent=eur(q.f);
+ el.bl2.textContent=L.pct?"Dont majoration +"+L.pct+" %":"Majoration";el.bv2.textContent=L.pct?"+ "+eur(q.sur):"aucune";
+ el.bv3.textContent=eur(q.total);
+ el.eDep.textContent=eur(q.dep);el.eFl.textContent=S.fl;el.eF.textContent=eur(q.f);
+ el.eMl.textContent=L.pct?"Dont majoration (+"+L.pct+" %)":"Majoration";el.eM.textContent=L.pct?"+ "+eur(q.sur):"aucune";
+ el.eT.textContent=eur(q.total);
+ ORDER.forEach(function(k){var n=document.querySelector('[data-pr="'+k+'"]');if(n)n.textContent=eur((SIT[k].price+TRAVEL)*(1+L.pct/100))});
+}
+
+function buildUI(){
+ ORDER.forEach(function(k){
+  var S=SIT[k],lab=document.createElement("label");lab.className="opt"+(k===sit?" on":"");lab.dataset.k=k;
+  lab.innerHTML='<input type="radio" name="sit" value="'+k+'"'+(k===sit?" checked":"")+'><span><strong>'+S.opt+'</strong><small>'+S.sub+'</small></span><span class="pr" data-pr="'+k+'"></span>';
+  el.sitOpts.appendChild(lab);
+ });
+ SLOTS.forEach(function(L,i){
+  var lab=document.createElement("label");lab.className="opt"+(i===slot?" on":"");lab.dataset.i=i;
+  lab.innerHTML='<input type="radio" name="slot" value="'+i+'"'+(i===slot?" checked":"")+'><strong>'+L.opt+'</strong><small>'+L.sub+'</small>';
+  el.slotOpts.appendChild(lab);
+ });
+ for(var i=0;i<4;i++){var b=document.createElement("button");b.type="button";b.className="chap";b.dataset.i=i;b.innerHTML="<b>"+(i+1)+"</b><span></span><i></i>";el.chapters.appendChild(b)}
+}
+function buildAlts(){
+ el.alts.innerHTML="";
+ ORDER.filter(function(k){return k!==sit}).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.sit=k;b.textContent=SIT[k].opt;el.alts.appendChild(b)});
+}
+
+function fmt(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+
+function render(){
+ var ci=Math.min(3,Math.floor(t/CH)),p=clamp((t-ci*CH)/CH),S=SIT[sit];
+ /* porte */
+ var o=ci===3?ease(seg(p,.12,.6)):0;
+ el.leaf.setAttribute("transform","translate(70 231) skewY("+(-6*o).toFixed(2)+") scale("+(1-.76*o).toFixed(3)+" 1) translate(-70 -231)");
+ el.interior.setAttribute("opacity",o.toFixed(3));el.floorlight.setAttribute("opacity",(o*.14).toFixed(3));
+ el["d-blindee"].style.display=sit==="blindee"?"":"none";
+ el["d-effraction"].style.display=sit==="effraction"?"":"none";
+ var ringA=ci===1?seg(p,0,.15):ci===2?1:ci===3?1-seg(p,0,.15):0;
+ el.ring.setAttribute("opacity",(ringA*.9).toFixed(3));el.conn.setAttribute("opacity",(ringA*.6).toFixed(3));
+ /* groupes du panneau */
+ var phoneA=ci===0?1-seg(p,.94,1):0;
+ var mechA=ci===1?seg(p,0,.08):ci===2?1-seg(p,.95,1):0;
+ var billA=ci===3?seg(p,.1,.3):0;
+ show(el["g-phone"],phoneA);
+ ORDER.forEach(function(k){show(el["g-"+k],k===sit?mechA:0)});
+ show(el["g-bill"],billA);tr(el["g-bill"],0,24*(1-billA));
+ var i,a;
+ if(phoneA>0){
+  for(i=0;i<3;i++){el.waves.children[i].setAttribute("opacity",(.75*Math.max(0,Math.sin(t/230-i*1.0))).toFixed(2))}
+  [[.12,.22],[.26,.36],[.4,.5],[.56,.68]].forEach(function(r,k){a=seg(p,r[0],r[1]);if(ci!==0)a=1;show(el["chip"+k],a);tr(el["chip"+k],(1-a)*22,0)});
+ }
+ /* mécanismes */
+ var mp=ci===2?p:0;
+ var lp=ci===1?seg(p,0,.1)*(1-seg(p,.92,1)):0,lx=0,ly=0,u=ease(p);
+ if(sit==="claquee"){lx=450+170*u;ly=225+7*Math.sin(p*14)}
+ else if(sit==="simple"){lx=440+250*u;ly=222}
+ else if(sit==="blindee"){lx=545;ly=112+224*u}
+ else{lx=575+46*Math.cos(p*Math.PI*3);ly=215+46*Math.sin(p*Math.PI*3)}
+ tr(el.loupe,lx,ly);show(el.loupe,lp);
+ if(sit==="claquee"){
+  tr(el.shim,0,-30+112*ease(seg(mp,.08,.45)));show(el.shim,ci===2?1:0);
+  tr(el.latch,-52*ease(seg(mp,.5,.78)),0);
+ }else if(sit==="simple"){
+  var L=lifts(mp);
+  pins.forEach(function(pn,i){var y=220+PD[i]*(1-L[i]);pn.drv.setAttribute("y",y-60);pn.key.setAttribute("y",y);pn.dot.style.display=L[i]>.98?"":"none";pn.spr.setAttribute("d",spring(PX[i],132,y-60))});
+  var k=clamp((mp-.1)/.14,0,4),idx=Math.min(4,Math.round(k)),tx=460+55*k,ty=312-32*L[idx];
+  el.pick.setAttribute("d","M372 356 L"+tx.toFixed(1)+" "+ty.toFixed(1));
+  show(el.pick,ci===2?1:0);
+  el.turnKey.setAttribute("transform","rotate("+(90*ease(seg(mp,.86,1))).toFixed(1)+")");
+ }else if(sit==="blindee"){
+  bolts.forEach(function(b,i){var r=ease(seg(mp,.12+.1*i,.32+.1*i));tr(b,-66*r,0)});
+  el.bkey.setAttribute("transform","rotate("+(360*ease(seg(mp,.1,.74))).toFixed(1)+")");
+ }else{
+  var e1=ease(seg(mp,.06,.36)),e2=ease(seg(mp,.36,.66));
+  tr(el.oldcyl,575,215-230*e1);show(el.oldcyl,1-seg(mp,.3,.4));
+  tr(el.newcyl,575,215+250*(1-e2));show(el.newcyl,mp>.36?1:0);
+  el.newKey.setAttribute("transform","rotate("+(90*ease(seg(mp,.74,.95))).toFixed(1)+")");
+ }
+ /* légende */
+ var key=ci+sit;
+ if(key!==capKey){capKey=key;
+  el.capChap.textContent=(ci+1)+" / 4 · "+(ci===3?S.last:NAMES[ci]);
+  el.capText.textContent=ci===0?"Vous appelez le 06 48 35 00 91. Avant de partir, on vous annonce le tarif : déplacement, forfait et majoration éventuelle selon l’heure.":ci===1?S.diag:ci===2?S.work:S.end;
+ }
+ var ptxt="",pok=false;
+ if(ci===1){ptxt=p<.3?"Diagnostic en cours…":S.sDiag}
+ else if(ci===2){if(p>=S.done){ptxt=S.sDone;pok=true}else ptxt=S.sWork}
+ else if(ci===3&&p>.45){ptxt="Terminé · total "+eur(quote().total);pok=true}
+ var pk=ptxt+"|"+pok;
+ if(pk!==pillKey){pillKey=pk;el.status.hidden=!ptxt;el.status.textContent=ptxt;el.status.className="pill"+(pok?" ok":"")}
+ /* contrôles */
+ if(!scrub)el.seek.value=Math.round(t/D*1000);
+ el.time.textContent=fmt(t)+" / "+fmt(D);
+ var cs=el.chapters.children;
+ for(i=0;i<4;i++){var c=cs[i];c.className="chap"+(i===ci?" on":"");c.children[1].textContent=i===3?SIT[sit].last:NAMES[i];c.children[2].style.width=(i<ci?100:i===ci?p*100:0)+"%"}
+ el.playBtn.dataset.state=playing?"playing":"paused";
+ el.playBtn.setAttribute("aria-label",playing?"Pause":"Lecture");
+ el.bigplay.hidden=started;
+ el.endcard.hidden=!(t>=D&&!playing);
+}
+
+function frame(now){
+ if(!playing){last=0;return}
+ var dt=Math.min(100,now-(last||now));last=now;
+ t=Math.min(D,t+dt);
+ if(t>=D)playing=false;
+ render();
+ if(playing)raf=requestAnimationFrame(frame);
+}
+function play(){
+ if(!started){started=true;t=0}
+ if(t>=D)t=0;
+ if(playing)return;
+ playing=true;last=0;raf=requestAnimationFrame(frame);render();
+}
+function pause(){playing=false;cancelAnimationFrame(raf);render()}
+function seekTo(ms){started=true;t=clamp(ms,0,D);render()}
+function setSit(k,autoplay){
+ sit=k;capKey="";pillKey="";
+ [].forEach.call(el.sitOpts.children,function(l){var on=l.dataset.k===k;l.classList.toggle("on",on);l.querySelector("input").checked=on});
+ buildAlts();refreshPrices();
+ if(autoplay){started=true;t=0;playing=false;play()}else render();
+}
+function setSlot(i){
+ slot=i;
+ [].forEach.call(el.slotOpts.children,function(l){var on=+l.dataset.i===i;l.classList.toggle("on",on);l.querySelector("input").checked=on});
+ refreshPrices();render();
+}
+
+buildUI();buildAlts();refreshPrices();render();
+
+el.playBtn.addEventListener("click",function(){playing?pause():play()});
+el.bigplay.addEventListener("click",function(){play()});
+el.replay.addEventListener("click",function(){started=true;t=0;playing=false;play()});
+el.alts.addEventListener("click",function(e){var b=e.target.closest("[data-sit]");if(b)setSit(b.dataset.sit,true)});
+el.seek.addEventListener("pointerdown",function(){scrub=true});
+window.addEventListener("pointerup",function(){scrub=false});
+el.seek.addEventListener("input",function(){seekTo(el.seek.value/1000*D)});
+el.chapters.addEventListener("click",function(e){var b=e.target.closest(".chap");if(b){seekTo(+b.dataset.i*CH);play()}});
+el.sitOpts.addEventListener("change",function(e){if(e.target.name==="sit")setSit(e.target.value,true)});
+el.slotOpts.addEventListener("change",function(e){if(e.target.name==="slot")setSlot(+e.target.value)});
+el.stage.addEventListener("keydown",function(e){
+ if(e.target!==el.stage)return;
+ if(e.key===" "||e.key==="k"){e.preventDefault();playing?pause():play()}
+ else if(e.key==="ArrowRight"){e.preventDefault();seekTo(t+2000)}
+ else if(e.key==="ArrowLeft"){e.preventDefault();seekTo(t-2000)}
+});
+document.addEventListener("click",function(e){
+ var b=e.target.closest(".svc-link");if(!b)return;
+ setSit(b.dataset.sit,true);
+ $("film").scrollIntoView({behavior:"smooth",block:"start"});
+});
+try{
+ var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if("IntersectionObserver" in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!started){play();io.disconnect()}})},{threshold:.6});
+  io.observe(el.stage);
+ }
+}catch(err){}
+window.hjFilm={seek:seekTo,setSit:function(k){setSit(k,false)},setSlot:setSlot,pause:pause};
+})();
+</script>
   <script>document.getElementById("year").textContent=new Date().getFullYear()</script>
 </body>
 </html>
